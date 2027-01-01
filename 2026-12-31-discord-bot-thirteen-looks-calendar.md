@@ -1,15 +1,15 @@
 # A Discord bot, thirteen looks and a crawler calendar
 
-December 27 to 31, 2026. All of it is for one tabletop group: Luke runs the *Dungeon Crawler Carl RPG* in Foundry VTT, on a home-made game system,
+December 27, 2026 to January 1, 2027. All of it is for one tabletop group: Luke runs the *Dungeon Crawler Carl RPG* in Foundry VTT, on a home-made game system,
 because the official one isn't out yet.
 
 **Who did what:** the ideas, the rules and the decisions are Luke's, and so are the tests with real players. Claude, Anthropic's AI model, wrote the
 code and the texts. A piece on the portfolio should say so.
 
-| Piece | Made with | Size | On December 31 |
+| Piece | Made with | Size | On January 1 |
 | --- | --- | --- | --- |
-| [Floor Manager](#floor-manager-a-discord-bot), a Discord bot | C#, .NET 10, Discord.Net, NetCord, SQLite | 4,000 lines, and 4,200 lines of tests | finished, not on a real server yet |
-| [Long Wave](#music-and-the-games-sounds-in-discord), the game's sounds in Discord | JavaScript, Web Audio, CSS | 470 lines | finished, not in a real voice channel yet |
+| [Floor Manager](#floor-manager-a-discord-bot), a Discord bot | C#, .NET 10, Discord.Net, NetCord, SQLite | 4,100 lines, and 4,300 lines of tests | works on a test server |
+| [Long Wave](#music-and-the-games-sounds-in-discord), the game's sounds in Discord | JavaScript, Web Audio, CSS | 470 lines | works in a real voice channel |
 | [Opening Time](#opening-time-one-double-click-before-the-game), starts a game night | Windows PowerShell 5.1 | one file, 470 lines | worked on the real campaign |
 | [Thirteen looks](#thirteen-modules-by-thirteen-creators) for the Foundry modules | JavaScript, CSS, Handlebars | 13 modules | installed for a live test |
 | [A way back](#the-way-back) from every new look | JavaScript | 90 lines for all thirteen | installed |
@@ -29,7 +29,9 @@ get the call sheet, the reminders and the link to the game.
   reminder behind, and after a night switched off only the one message goes out that still matters.
 - The tests run the whole bot against a pretend Discord that refuses what the real one refuses.
 - One test plays at random: it presses anything in any order for weeks of made-up time, and checks after every step what's saved, what's posted and
-  who got pinged. It found three mistakes that reading and 170 other tests had missed. By now there are 209 tests.
+  who got pinged. It found three mistakes that reading and 170 other tests had missed. By now there are 211 tests.
+- On January 1 it met the real Discord for the first time, on a test server. Only one thing was off that the pretend one hadn't shown: a post that was
+  one second old already said "(edited)". Now the bot remembers what it wrote, and only touches a post when that changes.
 - It looks like a 1960s TV studio: slates, call sheets, one green lamp and one red one.
 
 **Luke decided:** the six are picked by hand every time, and the date is set, not voted on.
@@ -44,6 +46,10 @@ loot boxes, boss intros. Meanwhile everybody's own Foundry goes quiet, so nobody
   joined the channel and stayed silent ([the issue](https://github.com/discord-net/Discord.Net/issues/3281)). So a second library, NetCord, does nothing but talk.
 - The tests have a pretend Discord for that too, with Discord's own encryption library at both ends. A made-up listener decrypts what arrives and
   measures it: the right tone, the right loudness, no gap, also while people come and go or the line is cut.
+- In the real voice channel the encryption worked at the first try. The game's sounds come out a quarter to a third of a second after the game
+  starts them.
+- Drums were twice as loud there as they should have been. The same file played without the bot was just as loud: it was the PC's own sound effects, which
+  lift high notes. Test tones of different pitch showed it.
 - Long Wave doesn't know a single other module. It takes the sound at the one place where everything leaves the browser. That's why the sounds of about
   fifty modules go along, the 3D dice included.
 - The browser and the bot count time with different clocks. So the bot plays the game's sounds up to half a percent faster or slower. Nobody hears that,
@@ -111,6 +117,8 @@ dungeon floor plan, and a status window like in LitRPG stories.
 
 **Worth telling**
 - Every session is a room. Walls, corridors, hatching and grid are calculated from one file of facts, so the plan grows with the campaign.
+- The page and the bot fit together. The group's dates went through the bot's storage and back, and the page drawn from them was the same to the last
+  byte.
 - It was tried with made-up futures: no date planned, dates for four months, twelve characters, very long names. At 24 widths from 320 to 1,920 pixels.
 
 **Art:** symbols by [Mark Gosbell](https://markgosbell.itch.io/free-flat-greyscale-dungeon-assets), and three pixel fonts from Google Fonts.
