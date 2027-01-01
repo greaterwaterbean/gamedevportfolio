@@ -1,15 +1,1257 @@
 {
-  "saved": "2027-03-06",
-  "floor": 2,
-  "sessions": [{ "date": "2027-02-20" }, { "date": "2027-03-06", "note": "a very large chicken" }],
-  "planned": [{ "date": "2027-03-13", "crawlers": ["nina"], "open": 5 }, { "date": "2027-04-03", "crawlers": ["nina"] }],
-  "crawlers": [
+ "saved": "2026-12-19",
+ "floor": 1,
+ "sessions": [
+  {
+   "date": "2026-12-05"
+  },
+  {
+   "date": "2026-12-12"
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Big Daddy Nick, 4 boxes each"
+  }
+ ],
+ "planned": [
+  {
+   "date": "2027-01-02",
+   "crawlers": [
+    "stephie",
+    "max",
+    "andy",
+    "lucky",
+    "ethan",
+    "cody"
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "crawlers": [
+    "stephie",
+    "max",
+    "andy",
+    "lucky",
+    "ethan",
+    "eleanor"
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "crawlers": [
+    "stephie",
+    "max",
+    "andy",
+    "lucky",
+    "ethan"
+   ],
+   "open": 1
+  },
+  {
+   "date": "2027-01-23",
+   "crawlers": [
+    "stephie",
+    "max",
+    "andy",
+    "lucky",
+    "ethan",
+    "eleanor"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "crawlers": [
+    "stephie",
+    "max",
+    "andy",
+    "lucky",
+    "ethan",
+    "eleanor"
+   ]
+  }
+ ],
+ "crawlers": [
+  {
+   "id": "stephie",
+   "name": "Stephie",
+   "fullName": "Stephie Moss the Sword Swallower",
+   "number": "4,202,004",
+   "race": "Human",
+   "class": null,
+   "level": 4,
+   "hp": [
+    10,
+    10
+   ],
+   "mana": [
+    2,
+    2
+   ],
+   "stats": {
+    "STR": 5,
+    "INT": 2,
+    "CON": 4,
+    "DEX": 6,
+    "CHA": 3
+   },
+   "boxes": 2,
+   "attacks": [
     {
-      "id": "nina", "name": "Nina", "fullName": "Nina the Example", "number": "1,234,567", "race": "Human", "class": null,
-      "level": 3, "hp": [8, 10], "mana": [2, 4], "stats": { "STR": 3, "INT": 4, "CON": 3, "DEX": 5, "CHA": 2 }, "boxes": 1,
-      "attacks": [{ "name": "Club", "level": 2, "up": true }], "spells": [], "skills": [{ "name": "Climbing", "level": 1 }],
-      "equipped": [{ "name": "Club" }], "inventory": [{ "name": "Rope", "new": true }],
-      "evenings": { "2027-03-06": { "level": 3, "joined": true, "damage": 12, "nat20": 1, "lost": 2, "items": 1, "gold": 150, "rolls": 9 } }
+     "name": "Rapier",
+     "level": 4
+    },
+    {
+     "name": "Handgun",
+     "level": 4,
+     "up": true
+    },
+    {
+     "name": "Unarmed Combat",
+     "level": 3
+    },
+    {
+     "name": "Pugilism",
+     "level": 1
     }
-  ]
+   ],
+   "spells": [
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Large Cat Handling",
+     "level": 3,
+     "up": true
+    },
+    {
+     "name": "Good First Impression",
+     "level": 3
+    },
+    {
+     "name": "Performance",
+     "level": 3
+    },
+    {
+     "name": "Throwing",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Animal Handling",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Perception",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Endurance",
+     "level": 2
+    },
+    {
+     "name": "Jumping",
+     "level": 2
+    },
+    {
+     "name": "Survival",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Deception",
+     "level": 1
+    },
+    {
+     "name": "Streetwise",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Handgun",
+     "new": true
+    },
+    {
+     "name": "Enchanted Cloak of the Slippery Perv",
+     "new": true
+    },
+    {
+     "name": "Anklet of the bear"
+    },
+    {
+     "name": "Rapier"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Whip"
+    },
+    {
+     "name": "Polearm",
+     "new": true
+    },
+    {
+     "name": "Crawler Biscuit x100",
+     "new": true
+    },
+    {
+     "name": "Letter"
+    },
+    {
+     "name": "Handgun Bullets x17"
+    },
+    {
+     "name": "In-n-Out Burger x10"
+    },
+    {
+     "name": "Lighter fluid"
+    },
+    {
+     "name": "Pet treats x3"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 0
+    },
+    "2026-12-12": {
+     "level": 1,
+     "damage": 8,
+     "lost": 3,
+     "items": 5,
+     "rolls": 1
+    },
+    "2026-12-19": {
+     "level": 4,
+     "damage": 46,
+     "nat20": 2,
+     "nat1": 1,
+     "items": 4,
+     "gold": 1500,
+     "rolls": 14
+    }
+   }
+  },
+  {
+   "id": "max",
+   "name": "Max",
+   "fullName": "Max",
+   "number": "10,000,001",
+   "race": "Human",
+   "class": null,
+   "level": 4,
+   "hp": [
+    10,
+    10
+   ],
+   "mana": [
+    4,
+    4
+   ],
+   "stats": {
+    "STR": 3,
+    "INT": 4,
+    "CON": 3,
+    "DEX": 6,
+    "CHA": 3
+   },
+   "boxes": 2,
+   "attacks": [
+    {
+     "name": "Dagger",
+     "level": 3
+    },
+    {
+     "name": "Improvised Weapons",
+     "level": 3
+    },
+    {
+     "name": "Unarmed Combat",
+     "level": 3
+    }
+   ],
+   "spells": [
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Sleight of Hand",
+     "level": 3
+    },
+    {
+     "name": "Throwing Weapon",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Animal handling",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Repair",
+     "level": 2
+    },
+    {
+     "name": "Salvage",
+     "level": 2
+    },
+    {
+     "name": "Raccoon Handling",
+     "level": 1
+    },
+    {
+     "name": "Deception",
+     "level": 1
+    },
+    {
+     "name": "Perception",
+     "level": 1
+    },
+    {
+     "name": "Performance",
+     "level": 1
+    },
+    {
+     "name": "Stealth",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Improvised Weapons"
+    },
+    {
+     "name": "Rapier",
+     "new": true
+    },
+    {
+     "name": "Groutfit"
+    },
+    {
+     "name": "Four-Star General Pin",
+     "new": true
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Dagger",
+     "new": true
+    },
+    {
+     "name": "Box of Fries x10"
+    },
+    {
+     "name": "Deck of Cards",
+     "new": true
+    },
+    {
+     "name": "Silly String, Pocket Knife, and Teddy Bear"
+    },
+    {
+     "name": "Help wanted Posters for Evil"
+    },
+    {
+     "name": "10 Burgers x10"
+    },
+    {
+     "name": "Enchanted Sleeping Bag",
+     "new": true
+    },
+    {
+     "name": "Milkshake x10"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 0
+    },
+    "2026-12-12": {
+     "level": 1,
+     "rolls": 0
+    },
+    "2026-12-19": {
+     "level": 4,
+     "items": 5,
+     "gold": 2700,
+     "rolls": 4
+    }
+   }
+  },
+  {
+   "id": "bill",
+   "name": "Bill",
+   "fullName": "Bill Trashman",
+   "number": "3,122,146",
+   "race": "Raccoon",
+   "class": null,
+   "level": 4,
+   "hp": [
+    6,
+    10
+   ],
+   "mana": [
+    4,
+    6
+   ],
+   "stats": {
+    "STR": 2,
+    "INT": 6,
+    "CON": 3,
+    "DEX": 5,
+    "CHA": 4
+   },
+   "boxes": 2,
+   "attacks": [
+    {
+     "name": "Slice Attack",
+     "level": 3
+    },
+    {
+     "name": "Back Claw",
+     "level": 1
+    }
+   ],
+   "spells": [
+    {
+     "name": "Shock Treatment",
+     "level": 5,
+     "up": true
+    },
+    {
+     "name": "Heal",
+     "level": 2,
+     "up": true
+    }
+   ],
+   "skills": [
+    {
+     "name": "Investigation",
+     "level": 4,
+     "up": true
+    },
+    {
+     "name": "Light on Your Feet",
+     "level": 3
+    },
+    {
+     "name": "Survival",
+     "level": 3
+    },
+    {
+     "name": "Dumpster Diving",
+     "level": 2
+    },
+    {
+     "name": "Raccoon handling",
+     "level": 1
+    },
+    {
+     "name": "Weapons handling",
+     "level": 1
+    },
+    {
+     "name": "Improvised weapon",
+     "level": 1
+    },
+    {
+     "name": "Perception",
+     "level": 1
+    },
+    {
+     "name": "Insight",
+     "level": 1
+    },
+    {
+     "name": "Animal Handling",
+     "level": 1
+    },
+    {
+     "name": "Detect Lies",
+     "level": 1
+    },
+    {
+     "name": "Dodge",
+     "level": 1
+    },
+    {
+     "name": "Streetwise",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Little trenchcoat the frat guys dressed me up in"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Standard Mana Potion x5"
+    },
+    {
+     "name": "Bandage",
+     "new": true
+    },
+    {
+     "name": "Snarky Safety Snorkel",
+     "new": true
+    },
+    {
+     "name": "Healing Potion",
+     "new": true
+    },
+    {
+     "name": "Crawler Biscuit x100",
+     "new": true
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 4
+    },
+    "2026-12-19": {
+     "level": 4,
+     "lost": 5,
+     "items": 4,
+     "gold": 2300,
+     "rolls": 9
+    }
+   }
+  },
+  {
+   "id": "andy",
+   "name": "Andy",
+   "fullName": "Andy Edge",
+   "number": "3,951,170",
+   "race": "Human",
+   "class": null,
+   "level": 4,
+   "hp": [
+    3,
+    10
+   ],
+   "mana": [
+    1,
+    2
+   ],
+   "stats": {
+    "STR": 4,
+    "INT": 2,
+    "CON": 6,
+    "DEX": 3,
+    "CHA": 5
+   },
+   "boxes": 2,
+   "attacks": [
+    {
+     "name": "Unarmed Combat",
+     "level": 4,
+     "up": true
+    },
+    {
+     "name": "Noggin Nocker (CON dmg)",
+     "level": 3
+    },
+    {
+     "name": "Skullcracker",
+     "level": 3
+    },
+    {
+     "name": "Pugilism (DEX to hit)",
+     "level": 1
+    }
+   ],
+   "spells": [
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Dumpster Diving",
+     "level": 3
+    },
+    {
+     "name": "Streetwise",
+     "level": 3
+    },
+    {
+     "name": "Perception",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Throwing",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Endurance",
+     "level": 2
+    },
+    {
+     "name": "Running",
+     "level": 2
+    },
+    {
+     "name": "Heal (spell)",
+     "level": 1
+    },
+    {
+     "name": "Chopper Pilot",
+     "level": 1
+    },
+    {
+     "name": "Intimidate",
+     "level": 1
+    },
+    {
+     "name": "Survival",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Cooler Sunglasses"
+    },
+    {
+     "name": "Trenchcoat-like jacket (signature)"
+    },
+    {
+     "name": "Cheap Blue Overall"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Crossbow",
+     "new": true
+    },
+    {
+     "name": "Shuriken",
+     "new": true
+    },
+    {
+     "name": "Cool Sunglasses"
+    },
+    {
+     "name": "Axe",
+     "new": true
+    },
+    {
+     "name": "Cheap Blue Overalls"
+    },
+    {
+     "name": "Rock of Keeping Tigers at Bay"
+    },
+    {
+     "name": "Destroyed iPod Shuffle"
+    },
+    {
+     "name": "Dead Hampster"
+    },
+    {
+     "name": "In N' Out Burger x10"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 3
+    },
+    "2026-12-12": {
+     "level": 2,
+     "damage": 2,
+     "lost": 3,
+     "items": 2,
+     "rolls": 2
+    },
+    "2026-12-19": {
+     "level": 4,
+     "damage": 18,
+     "lost": 8,
+     "items": 4,
+     "gold": 1700,
+     "rolls": 11
+    }
+   }
+  },
+  {
+   "id": "lucky",
+   "name": "Lucky",
+   "fullName": "Lucas “Lucky” Finn",
+   "number": "4,142,004",
+   "race": "Human",
+   "class": null,
+   "level": 4,
+   "hp": [
+    10,
+    10
+   ],
+   "mana": [
+    0,
+    6
+   ],
+   "stats": {
+    "STR": 4,
+    "INT": 6,
+    "CON": 5,
+    "DEX": 3,
+    "CHA": 2
+   },
+   "boxes": 2,
+   "attacks": [
+    {
+     "name": "Unarmed Combat",
+     "level": 4
+    }
+   ],
+   "spells": [
+    {
+     "name": "Shock Treatment",
+     "level": 4,
+     "up": true
+    },
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Perception",
+     "level": 3,
+     "up": true
+    },
+    {
+     "name": "Lucky Bastard",
+     "level": 3,
+     "up": true
+    },
+    {
+     "name": "Sleight of Hand",
+     "level": 3
+    },
+    {
+     "name": "Endurance",
+     "level": 3
+    },
+    {
+     "name": "Hide In Shadows",
+     "level": 2,
+     "up": true
+    },
+    {
+     "name": "Aiming",
+     "level": 2
+    },
+    {
+     "name": "Repair",
+     "level": 1
+    },
+    {
+     "name": "Throwing",
+     "level": 1
+    },
+    {
+     "name": "Fabricate",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Apron"
+    },
+    {
+     "name": "Shirt+Vest"
+    },
+    {
+     "name": "Black Pants"
+    },
+    {
+     "name": "Bernie Boots",
+     "new": true
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Backpack",
+     "new": true
+    },
+    {
+     "name": "Boots (Brown)"
+    },
+    {
+     "name": "Axe",
+     "new": true
+    },
+    {
+     "name": "Club",
+     "new": true
+    },
+    {
+     "name": "Cheap Blue Overalls"
+    },
+    {
+     "name": "Ring around the rosy"
+    },
+    {
+     "name": "Lucky Coin"
+    },
+    {
+     "name": "Crawler Biscuit x10"
+    },
+    {
+     "name": "Notebook"
+    },
+    {
+     "name": "Burger x10"
+    },
+    {
+     "name": "Standard Mana Potion x4"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "damage": 5,
+     "nat1": 1,
+     "rolls": 3
+    },
+    "2026-12-12": {
+     "level": 2,
+     "lost": 4,
+     "items": 1,
+     "rolls": 0
+    },
+    "2026-12-19": {
+     "level": 4,
+     "nat1": 1,
+     "items": 4,
+     "gold": 2200,
+     "rolls": 8
+    }
+   }
+  },
+  {
+   "id": "eleanor",
+   "name": "Eleanor",
+   "fullName": "Eleanor",
+   "number": "512,451",
+   "race": "Human",
+   "class": null,
+   "level": 1,
+   "hp": [
+    10,
+    10
+   ],
+   "mana": [
+    1,
+    5
+   ],
+   "stats": {
+    "STR": 5,
+    "INT": 5,
+    "CON": 2,
+    "DEX": 5,
+    "CHA": 4
+   },
+   "boxes": 6,
+   "attacks": [
+    {
+     "name": "Unarmed Combat",
+     "level": 3
+    }
+   ],
+   "spells": [
+    {
+     "name": "Frost Scar",
+     "level": 3
+    },
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Dumpster Diving",
+     "level": 3
+    },
+    {
+     "name": "Endurance",
+     "level": 3
+    },
+    {
+     "name": "Engineering",
+     "level": 2
+    },
+    {
+     "name": "Salvage",
+     "level": 2
+    },
+    {
+     "name": "Fabricate",
+     "level": 1
+    },
+    {
+     "name": "Good First Impression",
+     "level": 1
+    },
+    {
+     "name": "Investigation",
+     "level": 1
+    },
+    {
+     "name": "Repair",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Thick USPS winter coat, snow pants, sturdy boots, USPS beanie, wool socks (with little sheep on them), blue striped long sleeve shrit"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Various packages"
+    },
+    {
+     "name": "Standard Mana Potion x5"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 1
+    },
+    "2026-12-12": {
+     "level": 1,
+     "damage": 5,
+     "nat1": 1,
+     "down": true,
+     "lost": 10,
+     "rolls": 4
+    }
+   }
+  },
+  {
+   "id": "cody",
+   "name": "Cody",
+   "fullName": "Cody Hapsburg II",
+   "number": "4,200,691",
+   "race": "Human",
+   "class": null,
+   "level": 2,
+   "hp": [
+    7,
+    10
+   ],
+   "mana": [
+    5,
+    5
+   ],
+   "stats": {
+    "STR": 3,
+    "INT": 5,
+    "CON": 2,
+    "DEX": 6,
+    "CHA": 4
+   },
+   "boxes": 6,
+   "attacks": [
+    {
+     "name": "Unarmed Attack",
+     "level": 3
+    },
+    {
+     "name": "Surfboard Whack",
+     "level": 2
+    }
+   ],
+   "spells": [
+    {
+     "name": "Shock Treatment",
+     "level": 3
+    },
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Thundershock",
+     "level": 3
+    },
+    {
+     "name": "Unarmed Strike",
+     "level": 3
+    },
+    {
+     "name": "Determine Value",
+     "level": 3
+    },
+    {
+     "name": "Perception",
+     "level": 3
+    },
+    {
+     "name": "Endurance",
+     "level": 2
+    },
+    {
+     "name": "Swimming",
+     "level": 2
+    },
+    {
+     "name": "Good First Impression",
+     "level": 1
+    },
+    {
+     "name": "Investigation",
+     "level": 1
+    },
+    {
+     "name": "Negotiation",
+     "level": 1
+    },
+    {
+     "name": "Taunt",
+     "level": 1
+    }
+   ],
+   "equipped": [],
+   "inventory": [
+    {
+     "name": "Hat of Vermin"
+    },
+    {
+     "name": "Wetsuit"
+    },
+    {
+     "name": "Surfboard"
+    },
+    {
+     "name": "Meta AI Goggles"
+    },
+    {
+     "name": "Mana Potion"
+    },
+    {
+     "name": "Airpods x2"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "noCrawler": true
+    },
+    "2026-12-12": {
+     "level": 2,
+     "joined": true,
+     "lost": 3,
+     "items": 6,
+     "rolls": 2
+    }
+   }
+  },
+  {
+   "id": "ethan",
+   "name": "Ethan",
+   "fullName": "Ethan Willkins",
+   "number": "8,074,958",
+   "race": "Human",
+   "class": null,
+   "level": 2,
+   "hp": [
+    10,
+    10
+   ],
+   "mana": [
+    4,
+    4
+   ],
+   "stats": {
+    "STR": 2,
+    "INT": 4,
+    "CON": 3,
+    "DEX": 4,
+    "CHA": 2
+   },
+   "boxes": 6,
+   "attacks": [
+    {
+     "name": "Improvised Weapons",
+     "level": 3
+    },
+    {
+     "name": "Unarmed Combat",
+     "level": 3
+    }
+   ],
+   "spells": [
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "First Aid",
+     "level": 3
+    },
+    {
+     "name": "Sleight of Hand",
+     "level": 3
+    },
+    {
+     "name": "Endurance",
+     "level": 2
+    },
+    {
+     "name": "Running",
+     "level": 2
+    },
+    {
+     "name": "Stretcher Basher",
+     "level": 1
+    },
+    {
+     "name": "Fabricate",
+     "level": 1
+    },
+    {
+     "name": "Good First Impression",
+     "level": 1
+    },
+    {
+     "name": "Investigation",
+     "level": 1
+    },
+    {
+     "name": "Repair",
+     "level": 1
+    }
+   ],
+   "equipped": [
+    {
+     "name": "Quarter Stretcher (Improvised Weapons)"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Pipe of smoke monsters"
+    }
+   ],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 0
+    },
+    "2026-12-12": {
+     "level": 2,
+     "firstAid": true,
+     "items": 1,
+     "rolls": 0
+    }
+   }
+  },
+  {
+   "id": "john",
+   "name": "John",
+   "fullName": "John Potts",
+   "number": "11,862,194",
+   "race": "Human",
+   "class": null,
+   "level": 1,
+   "hp": [
+    3,
+    10
+   ],
+   "mana": [
+    2,
+    2
+   ],
+   "stats": {
+    "STR": 5,
+    "INT": 2,
+    "CON": 6,
+    "DEX": 4,
+    "CHA": 3
+   },
+   "boxes": 6,
+   "attacks": [
+    {
+     "name": "Toss",
+     "level": 3
+    },
+    {
+     "name": "Unarmed Combat",
+     "level": 3
+    },
+    {
+     "name": "Wrasslin’",
+     "level": 3
+    }
+   ],
+   "spells": [
+    {
+     "name": "Heal",
+     "level": 1
+    }
+   ],
+   "skills": [
+    {
+     "name": "Dumpster Diving",
+     "level": 3
+    },
+    {
+     "name": "Investigation",
+     "level": 2
+    },
+    {
+     "name": "Streetwise",
+     "level": 1
+    },
+    {
+     "name": "Survival",
+     "level": 1
+    }
+   ],
+   "equipped": [],
+   "inventory": [],
+   "evenings": {
+    "2026-12-05": {
+     "level": 1,
+     "joined": true,
+     "rolls": 0
+    },
+    "2026-12-12": {
+     "level": 1,
+     "damage": 7,
+     "nat1": 1,
+     "lost": 7,
+     "rolls": 3
+    }
+   }
+  }
+ ]
 }
