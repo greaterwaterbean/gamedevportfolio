@@ -6,6 +6,7 @@
   --paper: #f6ead0;
   --floor: #fffaee;
   --ink: #2f1a0b;
+  --shade: #d3b184;
   --pick: #f5c451;
   --focus: #9a2b1e;
   /* the status window */
@@ -49,14 +50,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .sorry { margin: 0; font-size: 32px; line-height: 48px; font-weight: 400; }
 
+/* the title stands on the night sky of the print: that's black on its left side, and goes on in the ink of the map */
 .start {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 24px;
-  margin: 0 0 20px;
+  position: relative;
+  height: 234px;
+  margin: 0 0 42px;
+  --wide: 420px; /* the title */
 }
-.names { display: flex; flex-wrap: wrap; gap: 8px; }
+.start img {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  height: calc(100% - 12px);
+  aspect-ratio: 1312 / 636;
+  object-fit: cover;
+  object-position: 0 100%;
+  filter: url(#night);
+}
+.start h1 {
+  position: absolute;
+  z-index: 1;
+  top: 27px;
+  left: 42px;
+  margin: 0;
+  font: 900 16px/.735 "League Spartan", sans-serif;
+  color: var(--pick);
+}
+.start h1 span { display: flex; font-size: calc(var(--wide) / var(--em)); }
+.start i { /* a letter */
+  margin-right: calc(-.045em - var(--tight) * .01em);
+  font-style: normal;
+  white-space: pre;
+  -webkit-text-stroke: .018em;
+  transform: skewY(var(--cut, 0deg));
+}
+.start i:nth-child(6n+1) { --cut: -.8deg; }
+.start i:nth-child(6n+2) { --cut: -3deg; }
+.start i:nth-child(6n+3) { --cut: 1.6deg; }
+.start i:nth-child(6n+5) { --cut: -2.2deg; }
+.start i:nth-child(6n) { --cut: 1.4deg; }
+.corner { position: absolute; top: 0; right: 0; width: 104px; height: 72px; overflow: visible; }
+.start .art { position: absolute; top: 0; right: 0; }
+.names { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
 .names button {
   height: 48px;
   padding: 0 16px;
@@ -231,20 +266,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .names button { padding: 0 20px; }
 }
 
-/* ---------- phone: one column. The months, then the names with the window right under them, then the rooms ---------- */
+/* ---------- phone: one column. The rooms, then the months, then the names with the window right under them ---------- */
 @media (max-width: 1019px) {
   .wide, .way, .tee { display: none; }
   .narrow, .box { display: block; }
   .page { display: flex; flex-direction: column; max-width: 472px; }
-  .start, .top, .more { display: contents; }
+  .top, .more { display: contents; }
   .first, .second, .status { grid-area: auto; }
 
-  .art { order: 0; align-self: flex-end; height: 44px; margin: -10px 0 0; }
-  .month { order: 1; width: 378px; max-width: calc(100% + 20px); margin: 0 0 30px -10px; }
+  .start { height: 204px; margin: -10px 0 44px; --wide: 340px; }
+  .start h1 { top: 30px; left: 34px; }
+  .art { height: 44px; }
+  .narrow { order: 1; margin: 0 -16px; }
+  .month { order: 2; width: 378px; max-width: calc(100% + 20px); margin: 0 0 30px -10px; }
   .second { margin-left: -18px; }
-  .names { order: 2; margin: 4px 0 26px; }
-  .status { order: 3; margin: 0 7px 34px; padding-bottom: 20px; }
-  .narrow { order: 4; margin: 0 -16px; }
+  .names { order: 3; margin: 4px 0 26px; }
+  .status { order: 4; margin: 0 7px 34px; padding-bottom: 20px; }
 
   .upper { width: auto; min-height: 0; }
   .body { gap: 10px; padding-top: 12px; }
@@ -263,15 +300,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
     align-items: start;
     max-width: 860px;
   }
-  .art { justify-self: end; grid-column: 1 / -1; }
   .month { max-width: 100%; margin-left: 0; }
   .second { margin-left: -8px; }
-  .names, .status, .narrow { grid-column: 1 / -1; }
+  .start, .names, .status, .narrow { grid-column: 1 / -1; }
   .status { margin: 0 0 34px; }
   .body { display: grid; grid: auto auto / auto-flow minmax(0, 1fr); gap: 10px 24px; align-items: center; }
   .narrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin: 0; }
 }
 
+@media (max-width: 779px) {
+  /* the title in two lines above the print, and the link above both */
+  .start { height: auto; margin: 36px 0 30px; padding: 24px 6px 6px; --wide: calc(min(100vw, 472px) - 76px); }
+  .start h1 {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 3px;
+    width: var(--wide);
+    margin: 0 auto;
+  }
+  .start:not(:has(img)) { padding-bottom: 24px; }
+  .start h1 span { font-size: calc(var(--wide) / 8.95); }
+  .start h1 span:last-child { font-size: calc(var(--wide) / var(--em)); }
+  .start img { /* the stars begin slowly under the title */
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: 204px;
+    margin-top: -12px;
+    object-position: 12% 100%;
+    -webkit-mask: linear-gradient(transparent, #000 44px);
+    mask: linear-gradient(transparent, #000 44px);
+  }
+  .corner { display: none; }
+  .start .art { top: -46px; }
+}
 @media (max-width: 460px) {
   .body { padding: 12px 12px 0; }
   .title { padding: 2px 12px 0; }

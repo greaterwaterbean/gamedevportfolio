@@ -1,7 +1,7 @@
-// The crawl calendar draws itself: this reads facts.json and turns it into the months, the status window and a row of
-// rooms for every crawler. floorplan.js draws walls and floors. Whatever stands in a room is a picture from art/ (art.html
+// The crawl calendar draws itself: this reads facts.json and turns it into a row of rooms for every crawler, the months
+// and the status window. floorplan.js draws walls and floors. Whatever stands in a room is a picture from art/ (art.html
 // says who made them); nothing else is drawn here but boxes and letters.
-import { plan, corridor, image, COLOUR } from "./floorplan.js";
+import { plan, corridor, image, wobble, toPath, random, COLOUR } from "./floorplan.js";
 
 const { ink: INK, soft: SOFT } = COLOUR;
 
@@ -99,7 +99,23 @@ const floorOf = c => `class="floor" data-for="${safe(c.id)}"`;
 
 // the pictures are black and white: black becomes the ink of the map, white stays
 const BROWN = `<svg class="ink" aria-hidden="true" width="0" height="0"><filter id="brown" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-<feColorMatrix values=".761 0 0 0 .239  0 .839 0 0 .141  0 0 .863 0 .071  0 0 0 1 0"></feColorMatrix></filter></svg>`;
+<feColorMatrix values=".761 0 0 0 .239  0 .839 0 0 .141  0 0 .863 0 .071  0 0 0 1 0"></feColorMatrix></filter>
+<filter id="night" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values=".816 0 0 0 .184  0 .878 0 0 .102  0 0 .890 0 .043  0 0 0 1 0"></feColorMatrix></filter></svg>`;
+
+// The title is set like the one on the book's cover: every line as wide as the others, and no letter cut quite straight.
+// The numbers say how wide a line is in its own letter size. TIGHT has the pairs of letters that move closer together.
+const TITLE = [["DUNGEON", 4.47], ["CRAWLER", 4.2], ["WORLD: EARTH", 6.46]], TIGHT = { RA: 5, AW: 5, RT: 2, WO: 2, EA: 2 };
+const title = () => `<h1 aria-label="Dungeon Crawler World: Earth">${TITLE.map(([line, em]) => `<span aria-hidden="true" style="--em: ${em}">${[...line].map((c, i) => `<i style="--tight: ${TIGHT[c + line[i + 1]] ?? 0}">${c}</i>`).join("")}</span>`).join("")}</h1>`;
+
+// The title and the print are a room of their own, as wide as the page. Its upper right corner is left out: that's where the
+// link is. Should the print be missing, the title stands there alone.
+function header() {
+  const walls = (cls, w, h) => `<svg class="walls ${cls}" aria-hidden="true" viewBox="0 0 ${w * 20} ${h * 20}" preserveAspectRatio="none">${plan([[0, 0, w, h]], 20, { seed: 2, floor: `fill="${INK}"`, grid: "", more: ` vector-effect="non-scaling-stroke"` })}</svg>`;
+  const line = toPath(wobble([[-20, 0], [0, 0], [0, 52], [104, 52], [104, 72]], random(3))), { paper, shade } = COLOUR;
+  const corner = [["M0 -10H118V52H0Z", paper, "none", 0], ["M5 6V52", "none", shade, 15], [line, "none", INK, 13], [line, "none", paper, 7]];
+  return `<header class="start">${walls("tee", 62, 12)}${walls("box", 26, 12)}${title()}<img src="art/entrance.webp" alt="The entrance to the dungeon, in the snow at night" onerror="this.remove()">
+<svg class="corner" aria-hidden="true">${corner.map(([d, fill, stroke, w]) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"></path>`).join("")}</svg><a class="art" href="art.html">Art assets</a></header>`;
+}
 
 // the better the level, the better the rug: plain, round from 2, with fringes from 4
 function rug(level, x, y, w, long) {
@@ -196,20 +212,17 @@ function wideRows({ sessions, played, soon, ahead, oneMonth, crawlers }) {
     const stops = played.map((s, k) => ({ e: c.evenings[s.date], spot: spots[k] })).filter(s => s.e && !s.e.noCrawler);
     if ( c.plays ) stops.push({ spot: DATES });
     const rooms = stops.map(({ spot: [x, w] }) => [x, y, w, 3]);
-    const note = (x, words) => ({ words: text(x, middle + 6, words, { fill: SOFT }) });
     const pieces = [{ words: text(0, middle + (long ? -4 : 1), c.name, { size: long ? 16 : 32, most: 136 }) + text(0, middle + (long ? 19 : 25), many(c.been, "session"), { fill: SOFT }) }];
 
-    played.forEach((s, k) => { if ( c.evenings[s.date]?.noCrawler ) pieces.push(note(spots[k][0] * U + 10, "no crawler yet")); });
-    if ( !stops.length && !played.some(s => c.evenings[s.date]) ) pieces.push(note(spots[0][0] * U + 10, "not there"));
+    played.forEach((s, k) => {
+      if ( c.evenings[s.date]?.noCrawler ) pieces.push({ words: text(spots[k][0] * U + 10, middle + 6, "no crawler yet", { fill: SOFT }) });
+    });
 
     // a corridor leads from one room to the next. A long one is an evening they missed
     stops.slice(1).forEach(({ spot: [to] }, k) => {
       const from = stops[k].spot[0] + stops[k].spot[1];
       rooms.push([from, y + 1, to - from, 1]);
-      pieces.push({
-        pics: gate((to - 0.5) * U, middle, 45),
-        words: to - from > 1 ? text((from + Math.min(to, DATES[0] - 1)) / 2 * U, middle + 6, "not there", { middle: true, fill: SOFT }) : ""
-      });
+      pieces.push({ pics: gate((to - 0.5) * U, middle, 45) });
     });
     for ( const { e, spot: [x, w] } of stops ) {
       pieces.push(e ? evening(e, x * U, y * U, 3 * U, BIG, w > 7 ? 6 : 3) : squares(soon, c, [x, y, w, 3].map(v => v * U), 5, 38.5));
@@ -232,42 +245,31 @@ function wideRows({ sessions, played, soon, ahead, oneMonth, crawlers }) {
 const V = 22;
 function block({ played, soon, ahead }, c, i) {
   const [a, b, last] = [played.at(-3), played.at(-2), played.at(-1)];
-  const there = s => s && !c.evenings[s.date]?.noCrawler && c.evenings[s.date], before = s => s && Object.keys(c.evenings).some(date => date < s.date);
+  const on = s => s && c.evenings[s.date], there = s => on(s) && !on(s).noCrawler && on(s);
   const A = there(a), B = there(b), C = there(last), D = c.plays;
-  const LOW = A || B || before(b) ? 6 : 0, did = C ? deeds(C).length : 0; // somebody new starts at the top
+  const LOW = on(a) || on(b) ? 6 : 0, did = C ? deeds(C).length : 0; // with nothing side by side, the rest moves up
   const low = Math.max(did > 3 ? did + 1 : 4, Math.ceil((lineUp(soon, 3).length * 36 + 14) / V));
   const R = { a: [0, 0, 8, 4], b: [9, 0, 8, 4], c: [0, LOW, 9, low], d: [10, LOW, 7, low] };
   const rooms = [A && R.a, B && R.b, C && R.c, D && R.d].filter(Boolean);
 
   const size = c.name.length > 17 ? 16 : 32, most = 280;
   const pieces = [{ words: text(0, -36, c.name, { size, most }) + text(Math.min(most, width(c.name, size)) + 12, -36, many(c.been, "session"), { fill: SOFT }) }];
-  const title = ([x], s, y) => pieces.push({ words: text(x * V, y, shortDate(s.date)) });
-  const none = (x, y, s) => pieces.push({ words: text(x * V, y * V, c.evenings[s.date]?.noCrawler ? "no crawler yet" : "not there", { fill: SOFT }) });
-  const door = (x, y, turn) => pieces.push({ pics: gate(x * V, y * V, V * 1.5, turn) });
+  const passage = (x, y, turn, ...corridor) => { rooms.push(...corridor); pieces.push({ pics: gate(x * V, y * V, V * 1.5, turn) }); };
+  if ( A && B ) passage(8.5, 1.5, 90, [8, 1, 1, 1]);
+  if ( A && !B && C ) passage(7.5, 5.4, 0, [7, 4, 1, 2]);
+  if ( A && !B && !C && D ) passage(7.5, 5.4, 0, [7, 4, 1, 4], [8, 7, 2, 1]);
+  if ( B && C ) passage(9.5, 5, 0, [9, 4, 1, 4]);
+  if ( B && !C && D ) passage(15.5, 5.4, 0, [15, 4, 1, 2]);
 
-  if ( A ) title(R.a, a, -13);
-  else if ( c.evenings[a?.date]?.noCrawler ) { title(R.a, a, -13); none(0, 0.8, a); }
-  if ( B || before(b) ) title(R.b, b, -13);
-  if ( !B && before(b) ) none(9, 0.8, b);
-  if ( A && B ) { rooms.push([8, 1, 1, 1]); door(8.5, 1.5); }
-  if ( A && !B && C ) rooms.push([7, 4, 1, 2]);
-  if ( A && !B && !C && D ) { rooms.push([7, 4, 1, 4], [8, 7, 2, 1]); door(7.5, 5.4, 0); }
-  if ( B && C ) rooms.push([9, 4, 1, 4]);
-  if ( C ) {
-    title(R.c, last, LOW * V - 13);
-    if ( B ) door(9.5, 5, 0);
-    else if ( A ) door(7.5, 5.4, 0);
+  for ( const [s, [x, y, , h], fit] of [[a, R.a, 3], [b, R.b, 3], [last, R.c, 8]] ) {
+    if ( !on(s) ) continue; // an evening they missed stays empty, without a date
+    pieces.push({ words: text(x * V, y * V - 13, shortDate(s.date)) });
+    pieces.push(there(s) ? evening(there(s), x * V, y * V, h * V, SMALL, fit) : { words: text(x * V, (y + 0.8) * V, "no crawler yet", { fill: SOFT }) });
   }
-  if ( D ) {
-    pieces.push({ words: text((R.d[0] + 0.6) * V, LOW * V - 13, ahead) });
-    if ( !C && B ) { rooms.push([15, 4, 1, 2]); door(15.5, 5.4, 0); }
-    if ( !C && before(last) ) { title(R.c, last, LOW * V - 13); none(0, LOW + 0.8, last); }
-  }
-  for ( const [e, [x, y, , h], most] of [[A, R.a, 3], [B, R.b, 3], [C, R.c, 8]] ) if ( e ) pieces.push(evening(e, x * V, y * V, h * V, SMALL, most));
-  if ( D ) pieces.push(squares(soon, c, R.d.map(v => v * V), 3, 42));
+  if ( D ) pieces.push({ words: text((R.d[0] + 0.6) * V, LOW * V - 13, ahead) }, squares(soon, c, R.d.map(v => v * V), 3, 42));
 
   const ground = plan(rooms, V, { seed: i + 31, planned: D && [R.d[0], LOW], floor: floorOf(c) });
-  return svg("rows", [390, (C || D ? LOW + low : 4) * V + 104], move({ ...join(pieces), ground }, 9, 72));
+  return svg("rows", [390, (on(last) || D ? LOW + low : LOW && 4) * V + 104], move({ ...join(pieces), ground }, 9, 72));
 }
 
 // ------------------------------------------------------------------ the status window
@@ -359,7 +361,7 @@ function tables({ sessions, planned, played, soon, ahead, crawlers, months }) {
     const e = c.evenings[date];
     if ( e?.noCrawler ) return "no crawler yet";
     if ( e ) return [`level ${e.level}`, ...deeds(e).map(([, words]) => words)].join(", ");
-    return Object.keys(c.evenings).some(d => d < date) ? "not there" : "";
+    return Object.keys(c.evenings).some(d => d < date) ? "missed" : "";
   };
   const did = crawlers.map(c => [c.name, many(c.been, "session"), ...played.map(s => on(c, s)), ...(soon.length ? [soon.filter(p => p.crawlers.includes(c.id)).map(p => shortDate(p.date)).join(", ")] : [])]);
 
@@ -372,12 +374,11 @@ function tables({ sessions, planned, played, soon, ahead, crawlers, months }) {
 // ------------------------------------------------------------------ the page
 function draw(facts) {
   const all = read(facts), [first, second, ...more] = all.months, { dates, rooms } = tables(all);
-  return `${BROWN}<h1 class="unseen">Crawl calendar</h1>
-<header class="start"><nav class="names" aria-label="Crawlers">${all.crawlers.map(c => `<button type="button" data-for="${safe(c.id)}">${safe(c.name)}</button>`).join("")}</nav>
-<a class="art" href="art.html">Art assets</a></header>
+  return `${BROWN}${header()}
+${rooms}${wideRows(all)}<div class="narrow">${all.crawlers.map((c, i) => block(all, c, i)).join("")}</div>
+<nav class="names" aria-label="Crawlers">${all.crawlers.map(c => `<button type="button" data-for="${safe(c.id)}">${safe(c.name)}</button>`).join("")}</nav>
 ${dates}<div class="top">${calendar(all, first, 10, "first")}${calendar(all, second, 18, "second")}${statusWindow(all)}${way("l", 20, 45, false)}${way("r", 19, 44, true)}</div>
-${more.length ? `<div class="more">${more.map(ym => calendar(all, ym, 10, "")).join("")}</div>` : ""}
-${rooms}${wideRows(all)}<div class="narrow">${all.crawlers.map((c, i) => block(all, c, i)).join("")}</div>`;
+${more.length ? `<div class="more">${more.map(ym => calendar(all, ym, 10, "")).join("")}</div>` : ""}`;
 }
 
 // A click on a name is the only thing that happens here: it turns that crawler's row and days yellow, and the window shows them
