@@ -29,7 +29,7 @@ get the call sheet, the reminders and the link to the game.
   reminder behind, and after a night switched off only the one message goes out that still matters.
 - The tests run the whole bot against a pretend Discord that refuses what the real one refuses.
 - One test plays at random: it presses anything in any order for weeks of made-up time, and checks after every step what's saved, what's posted and
-  who got pinged. It found three mistakes that reading and 170 other tests had missed. By now there are 211 tests.
+  who got pinged. It found three mistakes that reading and 170 other tests had missed. By now there are 212 tests.
 - On January 1 it met the real Discord for the first time, on a test server. Only one thing was off that the pretend one hadn't shown: a post that was
   one second old already said "(edited)". Now the bot remembers what it wrote, and only touches a post when that changes.
 - It looks like a 1960s TV studio: slates, call sheets, one green lamp and one red one.
