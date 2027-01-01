@@ -8,13 +8,14 @@ code and the texts. A piece on the portfolio should say so.
 
 | Piece | Made with | Size | On December 31 |
 | --- | --- | --- | --- |
-| [Floor Manager](#floor-manager-a-discord-bot), a Discord bot | C#, .NET 10, Discord.Net, SQLite | 2,500 lines, and 2,600 lines of tests | finished, not on a real server yet |
+| [Floor Manager](#floor-manager-a-discord-bot), a Discord bot | C#, .NET 10, Discord.Net, NetCord, SQLite | 4,000 lines, and 4,200 lines of tests | finished, not on a real server yet |
+| [Long Wave](#music-and-the-games-sounds-in-discord), the game's sounds in Discord | JavaScript, Web Audio, CSS | 470 lines | finished, not in a real voice channel yet |
 | [Opening Time](#opening-time-one-double-click-before-the-game), starts a game night | Windows PowerShell 5.1 | one file, 470 lines | worked on the real campaign |
 | [Thirteen looks](#thirteen-modules-by-thirteen-creators) for the Foundry modules | JavaScript, CSS, Handlebars | 13 modules | installed for a live test |
 | [A way back](#the-way-back) from every new look | JavaScript | 90 lines for all thirteen | installed |
 | [Dice So Nice 7 on Foundry 13](#dice-so-nice-7-on-foundry-13) | Node.js | 140 lines | installed |
 | [Crawler calendar](#the-crawler-calendar), a web page | HTML, CSS, JavaScript, SVG | 330 lines draw it | designed, the page is being built |
-| [Art lists](#who-made-the-art) | Node.js | 100 lines, 82 assets | in use |
+| [Art lists](#who-made-the-art) | Node.js | 100 lines, 83 assets | in use |
 
 ## Floor Manager, a Discord bot
 
@@ -28,10 +29,31 @@ get the call sheet, the reminders and the link to the game.
   reminder behind, and after a night switched off only the one message goes out that still matters.
 - The tests run the whole bot against a pretend Discord that refuses what the real one refuses.
 - One test plays at random: it presses anything in any order for weeks of made-up time, and checks after every step what's saved, what's posted and
-  who got pinged. It found three mistakes that reading and 170 other tests had missed.
+  who got pinged. It found three mistakes that reading and 170 other tests had missed. By now there are 209 tests.
 - It looks like a 1960s TV studio: slates, call sheets, one green lamp and one red one.
 
 **Luke decided:** the six are picked by hand every time, and the date is set, not voted on.
+
+## Music and the game's sounds in Discord
+
+The bot plays music from a folder in the voice channel. And a Foundry module, Long Wave, sends it everything that the game master's Foundry plays: dice,
+loot boxes, boss intros. Meanwhile everybody's own Foundry goes quiet, so nobody hears a sound twice.
+
+**Worth telling**
+- Since March 2026 Discord only lets in bots that encrypt voices from end to end. The library the bot was built with gets that wrong: it would have
+  joined the channel and stayed silent ([the issue](https://github.com/discord-net/Discord.Net/issues/3281)). So a second library, NetCord, does nothing but talk.
+- The tests have a pretend Discord for that too, with Discord's own encryption library at both ends. A made-up listener decrypts what arrives and
+  measures it: the right tone, the right loudness, no gap, also while people come and go or the line is cut.
+- Long Wave doesn't know a single other module. It takes the sound at the one place where everything leaves the browser. That's why the sounds of about
+  fifty modules go along, the 3D dice included.
+- The browser and the bot count time with different clocks. So the bot plays the game's sounds up to half a percent faster or slower. Nobody hears that,
+  and the sound never runs dry.
+- One test failed about once in four runs. The cause was the pretend server, not the bot. What helped: a short pause at the suspected spot, until it
+  failed every time.
+
+It looks like the glass of an old radio, with a red needle that shows how far the sound gets: Off, Calling, Bot, Discord.
+
+**Luke's idea:** music from the bot, and if that works, the game's sound effects too.
 
 ## Opening Time: one double-click before the game
 
@@ -97,10 +119,10 @@ The page is for the players only and stays unlinked.
 
 ## Who made the art
 
-One file names all 82 pictures, fonts and sounds with their makers and links. A script writes a credits page for each part from it, puts a button for it
+One file names all 83 pictures, fonts and sounds with their makers and links. A script writes a credits page for each part from it, puts a button for it
 into every module's settings, and compares the lists with the files, so it notices what nobody has credited.
 
-Since December 31 the project only takes art made by people. 21 of the 82 are older and made by Claude; the lists say which.
+Since December 31 the project only takes art made by people. 21 of the 83 are older and made by Claude; the lists say which.
 
 ## Before something of this goes on the portfolio
 
