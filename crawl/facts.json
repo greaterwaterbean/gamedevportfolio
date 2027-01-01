@@ -1,0 +1,15 @@
+{
+  "saved": "2027-03-06",
+  "floor": 2,
+  "sessions": [{ "date": "2027-02-20" }, { "date": "2027-03-06", "note": "a very large chicken" }],
+  "planned": [{ "date": "2027-03-13", "crawlers": ["nina"], "open": 5 }, { "date": "2027-04-03", "crawlers": ["nina"] }],
+  "crawlers": [
+    {
+      "id": "nina", "name": "Nina", "fullName": "Nina the Example", "number": "1,234,567", "race": "Human", "class": null,
+      "level": 3, "hp": [8, 10], "mana": [2, 4], "stats": { "STR": 3, "INT": 4, "CON": 3, "DEX": 5, "CHA": 2 }, "boxes": 1,
+      "attacks": [{ "name": "Club", "level": 2, "up": true }], "spells": [], "skills": [{ "name": "Climbing", "level": 1 }],
+      "equipped": [{ "name": "Club" }], "inventory": [{ "name": "Rope", "new": true }],
+      "evenings": { "2027-03-06": { "level": 3, "joined": true, "damage": 12, "nat20": 1, "lost": 2, "items": 1, "gold": 150, "rolls": 9 } }
+    }
+  ]
+}
